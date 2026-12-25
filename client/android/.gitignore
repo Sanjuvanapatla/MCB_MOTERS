@@ -1,0 +1,11 @@
+/.gradle/
+/.kotlin/
+/local.properties
+**/build/
+**/.idea/
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java

@@ -1,0 +1,76 @@
+name: shiftpin
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    environment:
+      SHIFTPIN_ORIGIN: https://${SITE_DOMAIN:?Set SITE_DOMAIN in .env}
+      SHIFTPIN_TIMEZONE: ${SHIFTPIN_TIMEZONE:-Asia/Kolkata}
+      SHIFTPIN_PROXY_IP: 172.30.143.3
+      SHIFTPIN_PLAY_PACKAGE: ${SHIFTPIN_PLAY_PACKAGE:-}
+      SHIFTPIN_PLAY_CERT_SHA256: ${SHIFTPIN_PLAY_CERT_SHA256:-}
+      SHIFTPIN_PLAY_MIN_VERSION: ${SHIFTPIN_PLAY_MIN_VERSION:-}
+      SHIFTPIN_PLAY_REQUIRE_LOCATION: ${SHIFTPIN_PLAY_REQUIRE_LOCATION:-0}
+      SHIFTPIN_APPLE_APP_ID: ${SHIFTPIN_APPLE_APP_ID:-}
+      SHIFTPIN_LIVENESS_REGION: ${SHIFTPIN_LIVENESS_REGION:-}
+      SHIFTPIN_STREAM_ROLE_ARN: ${SHIFTPIN_STREAM_ROLE_ARN:-}
+      SHIFTPIN_LIVENESS_MIN: ${SHIFTPIN_LIVENESS_MIN:-}
+      SHIFTPIN_MATCH_MIN: ${SHIFTPIN_MATCH_MIN:-}
+    secrets:
+      - face_key
+    volumes:
+      - records:/data
+    networks:
+      - private
+      - outbound
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; r=urllib.request.Request('http://127.0.0.1:8765/healthz',headers={'Host':os.environ['SHIFTPIN_ORIGIN'].split('//')[1]}); urllib.request.urlopen(r,timeout=3).close()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - caddy_config:/config
+    networks:
+      edge:
+      private:
+        ipv4_address: 172.30.143.3
+networks:
+  edge:
+  outbound:
+  private:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.143.0/24
+volumes:
+  records:
+  tls:
+  caddy_config:
+secrets:
+  face_key:
+    file: ${SHIFTPIN_KEY_PATH:?Set SHIFTPIN_KEY_PATH in .env}

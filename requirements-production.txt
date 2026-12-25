@@ -1,0 +1,6 @@
+-r requirements.txt
+boto3==1.45.8
+google-auth[requests]==2.63.7
+requests==2.34.2
+cbor2==6.3.0
+pyOpenSSL==26.5.1

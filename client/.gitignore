@@ -1,0 +1,14 @@
+.dart_tool/
+.flutter-plugins*
+.packages
+.pub/
+build/
+coverage/
+.idea/
+*.iml
+.DS_Store
+.env
+*.jks
+*.p12
+*.mobileprovision
+*.xcuserstate

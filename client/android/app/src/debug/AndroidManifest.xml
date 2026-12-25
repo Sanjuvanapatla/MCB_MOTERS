@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Isolated USB/emulator testing. The release build always requires HTTPS. -->
+    <application android:networkSecurityConfig="@xml/loopback" />
+</manifest>

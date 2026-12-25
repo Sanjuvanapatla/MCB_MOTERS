@@ -1,0 +1,9 @@
+services:
+  app:
+    environment:
+      AWS_SHARED_CREDENTIALS_FILE: /run/secrets/aws_auth
+    secrets:
+      - aws_auth
+secrets:
+  aws_auth:
+    file: ${SHIFTPIN_AWS_AUTH_PATH:?Set SHIFTPIN_AWS_AUTH_PATH to the AWS shared credentials file}

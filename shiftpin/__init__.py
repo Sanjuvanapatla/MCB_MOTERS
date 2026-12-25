@@ -1,0 +1,1 @@
+"""ShiftPin store attendance."""

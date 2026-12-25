@@ -1,0 +1,9 @@
+services:
+  app:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/google_auth
+    secrets:
+      - google_auth
+secrets:
+  google_auth:
+    file: ${SHIFTPIN_GOOGLE_AUTH_PATH:?Set SHIFTPIN_GOOGLE_AUTH_PATH to a read-only ADC file}

@@ -1,0 +1,36 @@
+name: shiftpin
+description: Employee attendance and store management for ShiftPin.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_svg: ^2.6.0
+  http: ^1.7.0
+  intl: ^0.20.3
+  web: ^1.1.2
+  timezone: ^0.11.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mark.svg
+    - assets/store.svg
+    - assets/OFL.txt
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/dm-sans.ttf
